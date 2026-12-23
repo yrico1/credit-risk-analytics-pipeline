@@ -151,5 +151,3 @@ CREATE TABLE IF NOT EXISTS raw_accepted_loans (
     settlement_percentage TEXT,
     settlement_term TEXT
 );
-
-
