@@ -21,3 +21,4 @@ Tiny (<0.1%): dti (374), revol_util (857), pub_rec_bankruptcies (697) — easy t
 worth checking in Week 2 if missingness itself correlates with default.
 Huge catch (~60% missing): all_util has 807,767 nulls (LendingClub didn't start 
 tracking it until late 2015). Drop all_util for modeling 
+
