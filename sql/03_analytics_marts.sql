@@ -1,3 +1,4 @@
+-- Risk and volume share by LendingClub grade (uses window SUM OVER for % of total)
 CREATE OR REPLACE VIEW vw_risk_by_grade AS 
 SELECT 
     grade,
@@ -9,6 +10,7 @@ SELECT
 FROM clean_loans
 GROUP BY grade;
 
+-- Yearly loan volume and default rate with YoY change (CTE + LAG window function)
 CREATE OR REPLACE VIEW vw_vintage_trends AS 
 WITH yearly AS (
     SELECT
@@ -26,6 +28,7 @@ yoy_change_pct
 FROM yearly 
 ORDER BY issue_year;
 
+-- State-level risk ranked highest to lowest default rate (RANK window function)
 CREATE OR REPLACE VIEW vw_state_risk AS
 SELECT
     addr_state,
@@ -39,6 +42,7 @@ FROM clean_loans
 GROUP BY addr_state
 ORDER BY risk_rank;
 
+-- Loan purpose risk breakdown ranked by default rate
 CREATE OR REPLACE VIEW vw_purpose_summary AS
 SELECT
     purpose, 

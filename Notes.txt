@@ -1,7 +1,7 @@
 Used loan_status column to determine what rows to drop because they determine
 the final status of a loan, anything that is completed is taken into account
 ie 0 if fully paid and 1 if its Charged off along with Default. Since Current,
-In Grace Period, Late(..) are stil in progress we don't know their final outcome, 
+In Grace Period, Late(..) are still in progress we don't know their final outcome, 
 Does not meet the credit policy and NULL are all dropped. Late and In Grace Period 
 aren't kept for model accuracy, but kept in dashboard for monitoring.
 

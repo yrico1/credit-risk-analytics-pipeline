@@ -1,3 +1,6 @@
+-- Build clean modeling & reporting table from completed loans only.
+-- In-progress loans (Current/Late/Grace) are excluded to avoid right-censoring bias.
+-- Post-loan columns (recoveries, total_pymnt, hardship_*, settlement_*) are omitted to prevent leakage.
 DROP TABLE IF EXISTS clean_loans;
 CREATE TABLE clean_loans AS 
 SELECT 
@@ -53,6 +56,7 @@ SELECT
 FROM raw_accepted_loans 
 WHERE loan_status IN ('Fully Paid', 'Charged Off', 'Default');
 
+-- Data-quality checks: row count/default rate, duplicates, NULLs, and min/max outliers
 SELECT COUNT(*) AS total_rows, ROUND(AVG(is_default) * 100, 2) AS default_pct FROM
 clean_loans;
 SELECT COUNT(*) - COUNT(DISTINCT id) AS duplicate_ids FROM clean_loans;

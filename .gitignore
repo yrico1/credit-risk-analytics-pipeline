@@ -1,4 +1,7 @@
 .DS_Store
 data/raw/*
-!data/raw/.gitkeep
 !data/processed/.gitkeep
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.env
